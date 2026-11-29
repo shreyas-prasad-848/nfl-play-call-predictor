@@ -39,12 +39,25 @@ Future versions may:
 ## Project Structure
 
 ```text
-src/        Python source code
-tests/      Project tests
-data/       Local data files
-docs/       Planning documents and diagrams
+src/
+    data_loader.py      # Download and cache NFL data
+    preprocessing.py    # Clean and prepare features
+    model.py            # Train models and predict plays
+    evaluation.py       # Calculate performance metrics
+    main.py             # Run the complete application
+    team_analysis.py    # 
 
+tests/
+    test_preprocessing.py
+    test_model.py
+    test_main.py
 
+data/                   # Locally cached NFL dataset
+docs/                   # Planning documents and diagrams
+README.md
+requirements.txt
+.gitignore
+```
 
 
 ## Setup Instructions
@@ -263,3 +276,82 @@ field position.
 The model is evaluated against a majority-class baseline
 on unseen games. Users can then enter their own game
 situations to receive run and pass probabilities.
+
+
+
+
+## Offensive Predictability Rankings
+
+The project includes a team-level analysis feature that
+ranks NFL offenses from most to least predictable using
+the trained logistic regression model.
+
+Run the analysis with:
+
+```bash
+python src/team_analysis.py
+```
+
+Predictability is measured as the percentage of correctly
+predicted run/pass plays for each offensive team in the
+held-out testing dataset (Weeks 15–18).
+
+The rankings include:
+
+- Total plays evaluated
+- Correct predictions
+- Model prediction accuracy
+- Baseline accuracy
+- Improvement over the baseline
+- Actual run and pass percentages
+
+These rankings represent predictability according to the
+current model and should not be interpreted as rankings
+of offensive quality.
+
+The feature was developed on a separate Git branch to
+preserve the functionality of the original MVP.
+
+
+
+
+### Team Analysis Results
+
+The model evaluated all 32 NFL offenses using held-out
+plays from Weeks 15–18 of the 2025 regular season.
+
+#### Most Predictable Offenses
+
+| Rank | Team | Predictability |
+|---|---|---:|
+| 1 | Indianapolis Colts | 71.37% |
+| 2 | Washington Commanders | 67.96% |
+| 3 | San Francisco 49ers | 67.08% |
+| 4 | Houston Texans | 66.80% |
+| 5 | Los Angeles Chargers | 66.80% |
+
+#### Least Predictable Offenses
+
+| Rank | Team | Predictability |
+|---|---|---:|
+| 28 | Minnesota Vikings | 57.92% |
+| 29 | Detroit Lions | 57.52% |
+| 30 | Jacksonville Jaguars | 57.49% |
+| 31 | Seattle Seahawks | 56.68% |
+| 32 | Chicago Bears | 52.52% |
+
+The model outperformed the league-wide majority-class
+baseline for 25 of 32 teams, matched it for 2 teams,
+and underperformed it for 5 teams.
+
+The difference between the most and least predictable
+offenses was 18.85 percentage points.
+
+### Limitations
+
+- The model uses only three pre-snap features.
+- Team rankings are based on four regular-season weeks.
+- The baseline uses the league-wide majority class,
+  rather than individual team tendencies.
+- Recorded play types may differ from intended play calls.
+- Predictability does not measure offensive quality.
