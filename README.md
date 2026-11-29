@@ -1,8 +1,22 @@
 # NFL Play-Call Predictor
 
-## Project Goal
+A machine learning application that predicts NFL run/pass
+plays and ranks offenses by predictability using historical
+play-by-play data.
 
-The NFL Play-Call Predictor uses historical play-by-play data to predict whether an offense will run or pass in a given game situation. The project explores how predictable NFL play-calling can be using basic pre-snap information.
+## The Problem
+
+NFL offenses make play-calling decisions based on various
+game situations. This project explores whether basic
+pre-snap information can be used to predict whether an
+offense will run or pass.
+
+It also investigates how predictable individual NFL
+offenses are by comparing model predictions against
+actual plays in held-out games.
+
+
+
 
 ## MVP Scope
 
@@ -22,7 +36,6 @@ Future versions may:
 - Add score difference and time remaining.
 - Include formation, offensive personnel, shotgun, and no-huddle information.
 - Train and tune a gradient boosting model.
-- Compare predictability across NFL offenses.
 - Add charts or an interactive interface.
 - Support multiple seasons of data.
 
@@ -32,7 +45,8 @@ Future versions may:
 - **Data source:** NFL play-by-play data loaded with `nflreadpy`
 - **Data processing:** pandas
 - **Machine learning:** scikit-learn
-- **Data storage:** Local CSV or Parquet files
+- **Data storage:** Local Parquet files
+- **Parquet library:** PyArrow
 - **Initial model:** Logistic regression
 - **Development tools:** Git and GitHub
 
@@ -45,7 +59,7 @@ src/
     model.py            # Train models and predict plays
     evaluation.py       # Calculate performance metrics
     main.py             # Run the complete application
-    team_analysis.py    # 
+    team_analysis.py    # Rank offenses by predictability
 
 tests/
     test_preprocessing.py
@@ -91,6 +105,25 @@ python src/data_loader.py
 The project downloads the 2025 NFL season and caches
 the dataset locally as a Parquet file. An internet
 connection is required for the initial download.
+
+
+### Run the Application
+
+From the root of the repository, run:
+
+```bash
+python src/main.py
+```
+
+The application automatically loads the NFL dataset,
+trains the models, displays evaluation results, and
+prompts the user to enter a game situation.
+
+Enter `q` at any prompt to exit.
+
+An internet connection is required for the initial
+dataset download. Subsequent runs use locally cached data.
+
 
 ## Roadmap
 
@@ -239,6 +272,8 @@ an internet connection.
 Python's built-in unittest framework is used, so
 no additional testing dependencies are required.
 
+All 19 automated tests passed successfully, both with
+and without the locally cached NFL dataset.
 
 
 ### Manual Testing
@@ -251,7 +286,7 @@ following conditions:
 | Normal application execution | Passed |
 | Offline execution with cached data | Passed |
 | Missing dataset without internet | Passed |
-| Multiple consecutive predictions | Passed |
+| Multiple consecutive predictions | Passed (automated) |
 | Invalid and empty inputs | Passed (automated) |
 | Exit using q | Passed |
 | Exit using Ctrl+C | Passed |
@@ -277,6 +312,11 @@ The model is evaluated against a majority-class baseline
 on unseen games. Users can then enter their own game
 situations to receive run and pass probabilities.
 
+A separate team analysis script evaluates held-out
+predictions for each offensive team and ranks all
+32 NFL offenses by predictability.
+
+![System Diagram](docs/system-diagram.png)
 
 
 
@@ -355,3 +395,7 @@ offenses was 18.85 percentage points.
   rather than individual team tendencies.
 - Recorded play types may differ from intended play calls.
 - Predictability does not measure offensive quality.
+
+## Demo
+
+[Watch the project walkthrough](VIDEO_URL)
