@@ -103,10 +103,10 @@ connection is required for the initial download.
 - [x] Train a logistic regression model
 - [x] Evaluate accuracy against a baseline
 - [x] Implement interactive terminal predictions
-- [ ] Test edge cases and error handling
+- [x] Test edge cases and error handling
 
 ### Future Features
-- [ ] Rank NFL offenses by predictability
+- [x] Rank NFL offenses by predictability
 - [ ] Add additional pre-snap features
 - [ ] Implement gradient boosting
 - [ ] Tune model hyperparameters
