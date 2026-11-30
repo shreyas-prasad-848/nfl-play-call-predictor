@@ -16,7 +16,6 @@ def split_data(data, train_ratio=0.8):
     if split_index == 0 or split_index == len(weeks):
         raise ValueError("Not enough weeks to split the dataset.")
 
-    # Keep entire weeks together to simulate predicting future games.
     train_weeks = weeks[:split_index]
     test_weeks = weeks[split_index:]
 
@@ -57,7 +56,6 @@ def predict_play(model, down, yards_to_go, field_position):
             "Yards to go cannot exceed the distance to the end zone."
         )
 
-    # Match the feature names and order used during training.
     situation = pd.DataFrame(
         [[down, yards_to_go, field_position]],
         columns=FEATURES

@@ -19,8 +19,6 @@ def calculate_team_rankings(model, baseline, test_data):
         results["baseline_predicted"] == results["target"]
     )
 
-    # Evaluate teams only on held-out plays to avoid
-    # measuring predictability on training data.
     rankings = results.groupby("posteam").agg(
         total_plays=("target", "size"),
         correct_predictions=("correct", "sum"),

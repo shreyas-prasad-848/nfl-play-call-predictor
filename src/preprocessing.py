@@ -15,18 +15,15 @@ COLUMNS = [
 
 
 def clean_data(data):
-    # Only keep plays relevant to binary classification.
-    # Use regular-season games so all teams are represented fairly.
     cleaned = data[
         (data["season_type"] == "REG")
         & data["play_type"].isin(["run", "pass"])
     ]
-    
+
     cleaned = cleaned[COLUMNS].copy()
 
     cleaned = cleaned.dropna()
 
-    # Remove invalid game situations to avoid misleading the model.
     cleaned = cleaned[
         cleaned["down"].between(1, 4)
         & (cleaned["ydstogo"] > 0)

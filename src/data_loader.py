@@ -11,7 +11,6 @@ def load_data(season=2025):
     DATA_DIR.mkdir(exist_ok=True)
     file_path = DATA_DIR / f"play_by_play_{season}.parquet"
 
-    # Cache the dataset locally to avoid repeated downloads.
     if file_path.exists():
         print(f"Loading cached data for {season}...")
         return pd.read_parquet(file_path)
