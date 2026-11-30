@@ -398,4 +398,4 @@ offenses was 18.85 percentage points.
 
 ## Demo
 
-[Watch the project walkthrough](VIDEO_URL)
+[Watch the project walkthrough](https://youtu.be/pgODXFsZEHg)
